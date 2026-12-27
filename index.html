@@ -558,46 +558,63 @@
       transform: translateX(-50%) scale(1.12);
     }
 
-    /* Featured Case Reports */
-    .featured-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .feat-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
+    /* Research Tab Grouped List */
+    .res-group-head {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      transition: border-color .2s, transform .2s;
-    }
-    .feat-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
-    .feat-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .feat-card h3 { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
-    .feat-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--soft); }
-    .ref-list {
-      list-style: none;
-      counter-reset: ref;
-      margin: 0;
-      padding: 0;
-      border-top: 1px solid var(--line);
-    }
-    .ref-list .row-item {
-      counter-increment: ref;
-    }
-    .ref-list .row-main::before {
-      content: '[' counter(ref) '] ';
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--g);
-      font-weight: 700;
-      font-size: 13px;
-      margin-right: 4px;
+      margin: 22px 0 8px;
     }
-    .ref-list .pub-title { display: inline; }
+    .res-group-head:first-child { margin-top: 0; }
+    .res-group-head::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(224, 122, 83, 0.22);
+    }
+    .res-list { list-style: none; margin: 0; padding: 0; }
+    .res-row {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 16px;
+      align-items: baseline;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(224, 122, 83, 0.12);
+    }
+    .res-row:last-child { border-bottom: 0; }
+    .res-year { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .res-body { max-width: 64ch; }
+    .res-title {
+      display: block;
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .res-row:hover .res-title { color: var(--g); }
+    .res-meta { margin-top: 4px; font-size: 13.5px; color: var(--soft); line-height: 1.5; }
+    .res-link {
+      display: inline-block;
+      margin-top: 4px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--g);
+      background: none;
+      border: 0;
+      padding: 0;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .res-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .res-inline-link { margin-top: 0; }
 
     /* Camps Grid */
     .camp-grid {
@@ -715,9 +732,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
+      margin-bottom: 22px;
     }
     .tabs button {
       flex: 1 1 auto;
@@ -777,7 +792,8 @@
     .award-thumb-empty svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 
     .cert-extra { display: none; }
-    .certs-expanded .cert-extra { display: flex; }
+    .certs-expanded .res-row.cert-extra { display: grid; }
+    .certs-expanded .res-group-head.cert-extra { display: flex; }
     .camp-toggle-btn { display: none; }
     .show-more-btn {
       margin-top: 14px;
@@ -966,7 +982,8 @@
     @media (max-width: 820px) {
       .w { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 16px; }
       aside { position: static; }
-      .practice-grid, .featured-grid, .camp-grid, .gal { grid-template-columns: 1fr; }
+      .practice-grid, .camp-grid, .gal { grid-template-columns: 1fr; }
+      .res-row { grid-template-columns: 1fr; gap: 3px; }
       figure:first-child { grid-column: auto; }
       .tl-item, .row-item { flex-direction: column; align-items: flex-start; gap: 8px; }
       .camp-extra { display: none; }
@@ -999,8 +1016,9 @@
       .w { display: block; padding: 0; }
       aside { position: static; border: 1px solid #ccc; margin-bottom: 20px; box-shadow: none; }
       .bar, .top, .filter, .skip, #video, #gallery, nav, .mob-nav, .reg .reg-link, .btn, .tabs, .show-more-btn, .side-mark { display: none !important; }
-      .tab-panel[hidden], .cert-extra { display: block !important; }
-      .cert-extra { display: flex !important; }
+      .tab-panel[hidden] { display: block !important; }
+      .res-row.cert-extra { display: grid !important; }
+      .res-group-head.cert-extra { display: flex !important; }
     }
   </style>
 </head>
@@ -1224,75 +1242,78 @@
           </div>
 
           <div class="tab-panel" id="tab-research" role="tabpanel" aria-labelledby="btn-tab-research">
-            <div class="featured-grid">
-              <article class="feat-card">
-                <div>
-                  <div class="feat-top"><small>Case report</small><time>2026</time></div>
-                  <h3 style="margin-top:8px">Integrative management of rectal prolapse with internal haemorrhoids using Apamarga Pratisaraniya Kshara and the Thiersch procedure</h3>
+            <div class="res-group-head">Publications</div>
+            <ul class="res-list">
+              <li class="res-row">
+                <time class="res-year">2026</time>
+                <div class="res-body">
+                  <a class="res-title" href="https://rjwave.org/jaafr/viewpaperforall.php?paper=JAAFR2612077" target="_blank" rel="noopener noreferrer">Integrative management of rectal prolapse with internal haemorrhoids using Apamarga Pratisaraniya Kshara and the Thiersch procedure</a>
+                  <div class="res-meta"><em>JAAFR</em> · Case report</div>
+                  <a class="res-link" href="https://rjwave.org/jaafr/viewpaperforall.php?paper=JAAFR2612077" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
                 </div>
-                <div class="feat-foot">
-                  <span><em>JAAFR</em></span>
-                  <a class="paper-link" href="https://rjwave.org/jaafr/viewpaperforall.php?paper=JAAFR2612077" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
-                </div>
-              </article>
-              <article class="feat-card">
-                <div>
-                  <div class="feat-top"><small>Case report</small><time>2026</time></div>
-                  <h3 style="margin-top:8px">Ayurvedic management of a chronic varicose ulcer (Dushta Vrana)</h3>
-                </div>
-                <div class="feat-foot">
-                  <span><em>IJCRT</em></span>
-                  <a class="paper-link" href="https://ijcrt.org/viewpaperforall.php?paper=IJCRT2607234" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
-                </div>
-              </article>
-              <article class="feat-card">
-                <div>
-                  <div class="feat-top"><small>Case study</small><time>2026</time></div>
-                  <h3 style="margin-top:8px">Integrative wound management for Siragata Vrana using Shodhana and Ropana principles</h3>
-                </div>
-                <div class="feat-foot">
-                  <span><em>IAMJ</em></span>
-                  <a class="paper-link" href="https://doi.org/10.46607/iamj3714062026" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
-                </div>
-              </article>
-            </div>
-            <ol class="ref-list">
-              <li class="row-item">
-                <div class="row-main">
-                  <span class="pub-title">A comparative clinical study to evaluate the efficacy of Anubhoota Yoga and Jatyadi Taila in the management of Dushta Vrana.</span>
-                  <span class="pub-meta"><small>Thesis</small><span><em>RGUHS (Ayurveda Dhanvantari, Shalya Tantra Samanya)</em></span></span>
-                </div>
-                <time>2026</time>
               </li>
-              <li class="row-item">
-                <div class="row-main">
-                  <span class="pub-title">Success and recurrence rates in fistula-in-ano: systematic review and meta-analysis protocol.</span>
-                  <span class="pub-meta"><small>Protocol</small><span><em>PROSPERO</em></span><a class="paper-link" href="https://www.crd.york.ac.uk/PROSPERO/view/CRD420261451793" target="_blank" rel="noopener noreferrer">CRD420261451793 ↗</a></span>
+              <li class="res-row">
+                <time class="res-year">2026</time>
+                <div class="res-body">
+                  <a class="res-title" href="https://ijcrt.org/viewpaperforall.php?paper=IJCRT2607234" target="_blank" rel="noopener noreferrer">Ayurvedic management of a chronic varicose ulcer (Dushta Vrana)</a>
+                  <div class="res-meta"><em>IJCRT</em> · Case report</div>
+                  <a class="res-link" href="https://ijcrt.org/viewpaperforall.php?paper=IJCRT2607234" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
                 </div>
-                <time>2026</time>
               </li>
-              <li class="row-item">
-                <div class="row-main">
-                  <span class="pub-title">Evidence-based Ayurveda in chronic myeloid leukemia.</span>
-                  <span class="pub-meta"><small>Conference</small><span><em>National Arogya Expo &amp; AYUSH Conclave</em>, Chennai</span></span>
+              <li class="res-row">
+                <time class="res-year">2026</time>
+                <div class="res-body">
+                  <a class="res-title" href="https://doi.org/10.46607/iamj3714062026" target="_blank" rel="noopener noreferrer">Integrative wound management for Siragata Vrana using Shodhana and Ropana principles</a>
+                  <div class="res-meta"><em>IAMJ</em> · Case study</div>
+                  <a class="res-link" href="https://doi.org/10.46607/iamj3714062026" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
                 </div>
-                <time>Jan 2026</time>
               </li>
-              <li class="row-item">
-                <div class="row-main">
-                  <span class="pub-title">Optimizing Taila uttarabasti in cystitis: a case study of symptom modulation &amp; retention dynamics.</span>
-                  <span class="pub-meta"><small>Conference</small><span><em>Gavi Deepthi-2K25 · Koushalya Bharati 2.0</em>, Koppal</span><button type="button" class="paper-link cert-btn" data-cert="assets/cert-kowshalya-paper.webp" data-alt="Gavi Deepthi-2K25 Koushalya Bharati 2.0 Paper Presentation Certificate">Certificate ↗</button></span>
+            </ul>
+
+            <div class="res-group-head">Thesis and protocol</div>
+            <ul class="res-list">
+              <li class="res-row">
+                <time class="res-year">2026</time>
+                <div class="res-body">
+                  <span class="res-title">A comparative clinical study to evaluate the efficacy of Anubhoota Yoga and Jatyadi Taila in the management of Dushta Vrana</span>
+                  <div class="res-meta"><em>RGUHS (Ayurveda Dhanvantari, Shalya Tantra Samanya)</em></div>
                 </div>
-                <time>Oct 2025</time>
               </li>
-              <li class="row-item">
-                <div class="row-main">
-                  <span class="pub-title">Impact of liver disorders on reproductive health.</span>
-                  <span class="pub-meta"><small>Conference</small><span><em>Yakrut Prabodhini 2024</em>, Sri Jayendra Saraswathi Ayurveda College, Chennai</span></span>
+              <li class="res-row">
+                <time class="res-year">2026</time>
+                <div class="res-body">
+                  <span class="res-title">Success and recurrence rates in fistula-in-ano: systematic review and meta-analysis protocol</span>
+                  <div class="res-meta"><em>PROSPERO</em> · CRD420261451793</div>
+                  <a class="res-link" href="https://www.crd.york.ac.uk/PROSPERO/view/CRD420261451793" target="_blank" rel="noopener noreferrer">PROSPERO record ↗</a>
                 </div>
-                <time>Jul 2024</time>
               </li>
-            </ol>
+            </ul>
+
+            <div class="res-group-head">Conference presentations</div>
+            <ul class="res-list">
+              <li class="res-row">
+                <time class="res-year">Jan 2026</time>
+                <div class="res-body">
+                  <span class="res-title">Evidence-based Ayurveda in chronic myeloid leukemia</span>
+                  <div class="res-meta"><em>National Arogya Expo &amp; AYUSH Conclave</em>, Chennai</div>
+                </div>
+              </li>
+              <li class="res-row">
+                <time class="res-year">Oct 2025</time>
+                <div class="res-body">
+                  <span class="res-title">Optimizing Taila uttarabasti in cystitis: a case study of symptom modulation &amp; retention dynamics</span>
+                  <div class="res-meta"><em>Gavi Deepthi-2K25 · Koushalya Bharati 2.0</em>, Koppal</div>
+                  <button type="button" class="res-link cert-btn" data-cert="assets/cert-kowshalya-paper.webp" data-alt="Gavi Deepthi-2K25 Koushalya Bharati 2.0 Paper Presentation Certificate">Certificate ↗</button>
+                </div>
+              </li>
+              <li class="res-row">
+                <time class="res-year">Jul 2024</time>
+                <div class="res-body">
+                  <span class="res-title">Impact of liver disorders on reproductive health</span>
+                  <div class="res-meta"><em>Yakrut Prabodhini 2024</em>, Sri Jayendra Saraswathi Ayurveda College, Chennai</div>
+                </div>
+              </li>
+            </ul>
           </div>
 
           <div class="tab-panel" id="tab-camps" role="tabpanel" aria-labelledby="btn-tab-camps" hidden>
@@ -1308,288 +1329,300 @@
           </div>
 
           <div class="tab-panel" id="tab-certs" role="tabpanel" aria-labelledby="btn-tab-certs" hidden>
-            <ul class="hairline-list" id="cert-list">
-              <li class="row-item" data-cat="Anatomy & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Anatomy: Musculoskeletal and Integumentary Systems</span>
-                  <span class="cert-sub">University of Michigan · 2020-07</span>
+            <div id="cert-list">
+            <div class="res-group-head">Anatomy</div>
+            <ul class="res-list">
+              <li class="res-row">
+                <time class="res-year">Jul 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Anatomy: Musculoskeletal and Integumentary Systems</span>
+                  <div class="res-meta"><em>University of Michigan</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/EQT89Z8HQ8JE" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
                 </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/EQT89Z8HQ8JE" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
-              <li class="row-item" data-cat="Anatomy & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Anatomy: Cardiovascular, Respiratory and Urinary Systems</span>
-                  <span class="cert-sub">University of Michigan · 2020-07</span>
+              <li class="res-row">
+                <time class="res-year">Jul 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Anatomy: Cardiovascular, Respiratory and Urinary Systems</span>
+                  <div class="res-meta"><em>University of Michigan</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/ZN6WL62P34X2" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
                 </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/ZN6WL62P34X2" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
-              <li class="row-item" data-cat="Anatomy & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Anatomy: Gastrointestinal, Reproductive and Endocrine Systems</span>
-                  <span class="cert-sub">University of Michigan · 2020-06</span>
+              <li class="res-row">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Anatomy: Gastrointestinal, Reproductive and Endocrine Systems</span>
+                  <div class="res-meta"><em>University of Michigan</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/QD6KWGRPC465" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
                 </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/QD6KWGRPC465" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
-              <li class="row-item" data-cat="Emergency & Safety">
-                <div class="row-main">
-                  <span class="pub-title">EMT Foundations</span>
-                  <span class="cert-sub">University of Colorado System · 2020-06</span>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Acute and Chronic Rhinosinusitis: A Comprehensive Review</span>
+                  <div class="res-meta"><em>Icahn School of Medicine at Mount Sinai</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/MCJ2TZ43WBVH" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
                 </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/T78E3MEUCNJN" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
-              <li class="row-item" data-cat="Emergency & Safety">
-                <div class="row-main">
-                  <span class="pub-title">Medical Emergencies: CPR, Toxicology, and Wilderness</span>
-                  <span class="cert-sub">University of Colorado System · 2020-06</span>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Dermatology: Trip to skin</span>
+                  <div class="res-meta"><em>Novosibirsk State University</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/CDYARF524KB8" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
                 </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/CGKRRBEHCAM7" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
-              <li class="row-item" data-cat="Emergency & Safety">
-                <div class="row-main">
-                  <span class="pub-title">Patient Safety and Quality Improvement: Developing a Systems View (Patient Safety I)</span>
-                  <span class="cert-sub">Johns Hopkins University · 2020-06</span>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Introduction to Hearing Loss</span>
+                  <div class="res-meta"><em>Icahn School of Medicine at Mount Sinai</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/ML4DN3JW4967" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
                 </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/2A4EJZ2ZCZ9T" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item" data-cat="Oncology & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Introduction to the Biology of Cancer <span class="dist">With Honors</span></span>
-                  <span class="cert-sub">Johns Hopkins University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/FUBY5HEYJMLK" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item" data-cat="Public Health">
-                <div class="row-main">
-                  <span class="pub-title">Essential Epidemiologic Tools for Public Health Practice</span>
-                  <span class="cert-sub">Johns Hopkins University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/YSEMMXUYGYYP" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Public Health">
-                <div class="row-main">
-                  <span class="pub-title">Health Systems Development: A Focus on Health Service Delivery and Human Resources for Health</span>
-                  <span class="cert-sub">Imperial College London · 2020-07</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/8QKRVG8FM8KT" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Oncology & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Cancer Prevention Web-Based Activity</span>
-                  <span class="cert-sub">University of Virginia · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/YPHNQBXDXUXJ" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Pharmacology">
-                <div class="row-main">
-                  <span class="pub-title">Drug Discovery</span>
-                  <span class="cert-sub">University of California San Diego · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/PHNUJX99BUM8" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Mental & Preventive">
-                <div class="row-main">
-                  <span class="pub-title">Hacking Exercise For Health. The surprising new science of fitness.</span>
-                  <span class="cert-sub">McMaster University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/NS3M5E4S78UC" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Digital Skills">
-                <div class="row-main">
-                  <span class="pub-title">Digital Mitra</span>
-                  <span class="cert-sub">NASSCOM · Skill India Digital Hub · 2026-06</span>
-                </div>
-                <div class="row-end"><span class="muted-tag">Skill India</span></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Pediatrics & Dev">
-                <div class="row-main">
-                  <span class="pub-title">Children Acquiring Literacy Naturally</span>
-                  <span class="cert-sub">University of California, Santa Cruz · 2020-07</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/YQPRN3UVPXRR" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Public Health">
-                <div class="row-main">
-                  <span class="pub-title">Health Systems Development <span class="dist">Specialization (3 Courses)</span></span>
-                  <span class="cert-sub">Imperial College London · 2020-07</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/specialization/8SQGMPXKHATE" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Public Health">
-                <div class="row-main">
-                  <span class="pub-title">Health Systems Development: Introduction to Health Systems</span>
-                  <span class="cert-sub">Imperial College London · 2020-07</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/V6FVD9V2BHEB" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Public Health">
-                <div class="row-main">
-                  <span class="pub-title">Health Systems Development: Health systems, Policy and Research</span>
-                  <span class="cert-sub">Imperial College London · 2020-07</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/8S8W7SHA7BDL" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Oncology & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">HPV-Associated Oral and Throat Cancer: What You Need to Know</span>
-                  <span class="cert-sub">Icahn School of Medicine at Mount Sinai · 2020-07</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/UVN9WLWWM54B" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Anatomy & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Weight Management: Beyond Balancing Calories</span>
-                  <span class="cert-sub">Emory University · 2020-07</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/SPEGNAYJSR89" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Anatomy & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Acute and Chronic Rhinosinusitis: A Comprehensive Review</span>
-                  <span class="cert-sub">Icahn School of Medicine at Mount Sinai · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/MCJ2TZ43WBVH" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Public Health">
-                <div class="row-main">
-                  <span class="pub-title">Disease Clusters</span>
-                  <span class="cert-sub">Johns Hopkins University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/T8S4TWCVYH8N" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Mental & Preventive">
-                <div class="row-main">
-                  <span class="pub-title">Biohacking Your Brain's Health</span>
-                  <span class="cert-sub">Emory University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/HR6WFVQ9YMP5" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Public Health">
-                <div class="row-main">
-                  <span class="pub-title">The Sustainable Development Goals - A global, transdisciplinary vision for the future</span>
-                  <span class="cert-sub">University of Copenhagen · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/TGTEE4U9FR9Y" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Pediatrics & Dev">
-                <div class="row-main">
-                  <span class="pub-title">School Health for Children and Adolescents <span class="dist">Specialization (4 Courses)</span></span>
-                  <span class="cert-sub">University of Colorado System · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/specialization/WZTZWV5B3KE9" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Pediatrics & Dev">
-                <div class="row-main">
-                  <span class="pub-title">Managing Asthma, Allergies, Diabetes, and Seizures in School</span>
-                  <span class="cert-sub">University of Colorado System · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/9Q4VBNLUN92S" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Pediatrics & Dev">
-                <div class="row-main">
-                  <span class="pub-title">Providing Social, Emotional, Behavioral, and Special Education Services in School</span>
-                  <span class="cert-sub">University of Colorado System · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/FM4GLTJ3TCJN" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Mental & Preventive">
-                <div class="row-main">
-                  <span class="pub-title">Science of Exercise</span>
-                  <span class="cert-sub">University of Colorado Boulder · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/LUPS36Q5AR2D" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Public Health">
-                <div class="row-main">
-                  <span class="pub-title">COVID-19 A clinical update</span>
-                  <span class="cert-sub">University of Florida · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/DKN4WV6JHH6L" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Anatomy & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Dermatology: Trip to skin</span>
-                  <span class="cert-sub">Novosibirsk State University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/CDYARF524KB8" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Anatomy & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Introduction to Hearing Loss</span>
-                  <span class="cert-sub">Icahn School of Medicine at Mount Sinai · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/ML4DN3JW4967" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Oncology & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Understanding Prostate Cancer</span>
-                  <span class="cert-sub">Johns Hopkins University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/65RYW3JUTB5Q" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Pediatrics & Dev">
-                <div class="row-main">
-                  <span class="pub-title">Healthy Practices: Nutrition, Physical Activity, and Community and Family Participation</span>
-                  <span class="cert-sub">University of Colorado System · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/HP7EV8BKV62N" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Pediatrics & Dev">
-                <div class="row-main">
-                  <span class="pub-title">Managing ADHD, Autism, Learning Disabilities, and Concussion in School</span>
-                  <span class="cert-sub">University of Colorado System · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/M5PML3BGFYQF" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Mental & Preventive">
-                <div class="row-main">
-                  <span class="pub-title">Mind Control: Managing Your Mental Health During COVID-19</span>
-                  <span class="cert-sub">University of Toronto · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/C57YF563S2VL" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Public Health">
-                <div class="row-main">
-                  <span class="pub-title">Air Pollution a Global Threat to our Health</span>
-                  <span class="cert-sub">University of Copenhagen · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/K2S63Q77DT2K" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Public Health">
-                <div class="row-main">
-                  <span class="pub-title">COVID-19: What You Need to Know (CME Eligible) <span class="dist">2.0 AMA PRA Cat. 1 Credits</span></span>
-                  <span class="cert-sub">Osmosis (IPMA) · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/RQL2DMERVZFE" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Public Health">
-                <div class="row-main">
-                  <span class="pub-title">COVID-19 Contact Tracing</span>
-                  <span class="cert-sub">Johns Hopkins University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/RGSXFMS8TMS7" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Mental & Preventive">
-                <div class="row-main">
-                  <span class="pub-title">Psychological First Aid</span>
-                  <span class="cert-sub">Johns Hopkins University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/MV5YPZHBUWDQ" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Anatomy & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Diabetes - the Essential Facts</span>
-                  <span class="cert-sub">University of Copenhagen · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/Q738X8CEVTBV" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Mental & Preventive">
-                <div class="row-main">
-                  <span class="pub-title">Introduction to Psychology</span>
-                  <span class="cert-sub">Yale University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/CU4SSR4ZK363" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
             </ul>
+            <div class="res-group-head">Emergency and patient safety</div>
+            <ul class="res-list">
+              <li class="res-row">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">EMT Foundations</span>
+                  <div class="res-meta"><em>University of Colorado System</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/T78E3MEUCNJN" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Medical Emergencies: CPR, Toxicology, and Wilderness</span>
+                  <div class="res-meta"><em>University of Colorado System</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/CGKRRBEHCAM7" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Patient Safety and Quality Improvement: Developing a Systems View (Patient Safety I)</span>
+                  <div class="res-meta"><em>Johns Hopkins University</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/2A4EJZ2ZCZ9T" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Psychological First Aid</span>
+                  <div class="res-meta"><em>Johns Hopkins University</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/MV5YPZHBUWDQ" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Managing Asthma, Allergies, Diabetes, and Seizures in School</span>
+                  <div class="res-meta"><em>University of Colorado System</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/9Q4VBNLUN92S" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Managing ADHD, Autism, Learning Disabilities, and Concussion in School</span>
+                  <div class="res-meta"><em>University of Colorado System</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/M5PML3BGFYQF" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+            </ul>
+            <div class="res-group-head">Oncology and public health</div>
+            <ul class="res-list">
+              <li class="res-row">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Introduction to the Biology of Cancer</span>
+                  <div class="res-meta"><em>Johns Hopkins University</em> · With Honors · <a class="res-link res-inline-link" href="https://coursera.org/verify/FUBY5HEYJMLK" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Essential Epidemiologic Tools for Public Health Practice</span>
+                  <div class="res-meta"><em>Johns Hopkins University</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/YSEMMXUYGYYP" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jul 2020</time>
+                <div class="res-body">
+                  <span class="res-title">HPV-Associated Oral and Throat Cancer: What You Need to Know</span>
+                  <div class="res-meta"><em>Icahn School of Medicine at Mount Sinai</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/UVN9WLWWM54B" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Understanding Prostate Cancer</span>
+                  <div class="res-meta"><em>Johns Hopkins University</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/65RYW3JUTB5Q" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Cancer Prevention Web-Based Activity</span>
+                  <div class="res-meta"><em>University of Virginia</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/YPHNQBXDXUXJ" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jul 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Health Systems Development</span>
+                  <div class="res-meta"><em>Imperial College London</em> · Specialization (3 Courses) · <a class="res-link res-inline-link" href="https://coursera.org/verify/specialization/8SQGMPXKHATE" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jul 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Health Systems Development: Introduction to Health Systems</span>
+                  <div class="res-meta"><em>Imperial College London</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/V6FVD9V2BHEB" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jul 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Health Systems Development: Health systems, Policy and Research</span>
+                  <div class="res-meta"><em>Imperial College London</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/8S8W7SHA7BDL" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jul 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Health Systems Development: A Focus on Health Service Delivery and Human Resources for Health</span>
+                  <div class="res-meta"><em>Imperial College London</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/8QKRVG8FM8KT" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">COVID-19: What You Need to Know (CME Eligible)</span>
+                  <div class="res-meta"><em>Osmosis (IPMA)</em> · 2.0 AMA PRA Cat. 1 Credits · <a class="res-link res-inline-link" href="https://coursera.org/verify/RQL2DMERVZFE" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">COVID-19 A clinical update</span>
+                  <div class="res-meta"><em>University of Florida</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/DKN4WV6JHH6L" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">COVID-19 Contact Tracing</span>
+                  <div class="res-meta"><em>Johns Hopkins University</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/RGSXFMS8TMS7" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Disease Clusters</span>
+                  <div class="res-meta"><em>Johns Hopkins University</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/T8S4TWCVYH8N" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">The Sustainable Development Goals - A global, transdisciplinary vision for the future</span>
+                  <div class="res-meta"><em>University of Copenhagen</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/TGTEE4U9FR9Y" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Air Pollution a Global Threat to our Health</span>
+                  <div class="res-meta"><em>University of Copenhagen</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/K2S63Q77DT2K" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">School Health for Children and Adolescents</span>
+                  <div class="res-meta"><em>University of Colorado System</em> · Specialization (4 Courses) · <a class="res-link res-inline-link" href="https://coursera.org/verify/specialization/WZTZWV5B3KE9" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Healthy Practices: Nutrition, Physical Activity, and Community and Family Participation</span>
+                  <div class="res-meta"><em>University of Colorado System</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/HP7EV8BKV62N" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+            </ul>
+            <div class="res-group-head cert-extra">Other courses</div>
+            <ul class="res-list">
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2026</time>
+                <div class="res-body">
+                  <span class="res-title">Digital Mitra</span>
+                  <div class="res-meta"><em>NASSCOM · Skill India Digital Hub</em></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Drug Discovery</span>
+                  <div class="res-meta"><em>University of California San Diego</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/PHNUJX99BUM8" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jul 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Weight Management: Beyond Balancing Calories</span>
+                  <div class="res-meta"><em>Emory University</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/SPEGNAYJSR89" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Diabetes - the Essential Facts</span>
+                  <div class="res-meta"><em>University of Copenhagen</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/Q738X8CEVTBV" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Biohacking Your Brain's Health</span>
+                  <div class="res-meta"><em>Emory University</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/HR6WFVQ9YMP5" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Science of Exercise</span>
+                  <div class="res-meta"><em>University of Colorado Boulder</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/LUPS36Q5AR2D" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Hacking Exercise For Health. The surprising new science of fitness.</span>
+                  <div class="res-meta"><em>McMaster University</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/NS3M5E4S78UC" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Mind Control: Managing Your Mental Health During COVID-19</span>
+                  <div class="res-meta"><em>University of Toronto</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/C57YF563S2VL" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Introduction to Psychology</span>
+                  <div class="res-meta"><em>Yale University</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/CU4SSR4ZK363" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jul 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Children Acquiring Literacy Naturally</span>
+                  <div class="res-meta"><em>University of California, Santa Cruz</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/YQPRN3UVPXRR" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+              <li class="res-row cert-extra">
+                <time class="res-year">Jun 2020</time>
+                <div class="res-body">
+                  <span class="res-title">Providing Social, Emotional, Behavioral, and Special Education Services in School</span>
+                  <div class="res-meta"><em>University of Colorado System</em> · <a class="res-link res-inline-link" href="https://coursera.org/verify/FM4GLTJ3TCJN" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+                </div>
+              </li>
+            </ul>
+            </div>
             <button type="button" class="show-more-btn" id="toggle-certs">Show all 40 certifications ▾</button>
           </div>
         </section>
