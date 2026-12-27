@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e07a53'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='%231f0b04' font-family='sans-serif'>SM</text></svg>">
+  <link rel="icon" type="image/png" href="assets/ayurarchive-logo.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -97,6 +97,8 @@
     .skip:focus { top: 16px; }
 
     .w {
+      position: relative;
+      z-index: 1;
       max-width: 1120px;
       margin: auto;
       padding: 36px 24px;
@@ -104,6 +106,23 @@
       grid-template-columns: 300px minmax(0, 1fr);
       gap: 44px;
       align-items: start;
+    }
+    .side-mark {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      font-size: clamp(5.5rem, 10vw, 9.5rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, rgba(224, 122, 83, 0.34) 0%, rgba(116, 168, 138, 0.2) 55%, rgba(224, 122, 83, 0.02) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
     }
 
     /* Sidebar */
@@ -139,8 +158,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--sage-soft);
-      border: 1px solid var(--sage-line);
+      background: var(--g-soft);
+      border: 1px solid var(--line-strong);
       border-radius: 999px;
       padding: 5px 13px;
       font-size: 12px;
@@ -153,8 +172,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--sage);
-      box-shadow: 0 0 0 3px rgba(116, 168, 138, 0.25);
+      background: var(--g);
+      box-shadow: 0 0 0 3px rgba(224, 122, 83, 0.24);
     }
     aside .name {
       margin: 10px 0 4px;
@@ -196,9 +215,8 @@
     .soc a:hover { border-color: var(--g); background: var(--g-soft); transform: translateY(-2px); }
     .soc svg { width: 17px; height: 17px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
 
-    .btn { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn a, .btn button {
-      flex: 1 1 auto;
       font: inherit;
       padding: 9px 10px;
       border-radius: 10px;
@@ -213,7 +231,6 @@
     }
     .btn a:hover, .btn button:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.07); }
     .btn a.primary-cta {
-      flex-basis: 100%;
       background: linear-gradient(135deg, var(--g), #cc623c);
       border-color: transparent;
       color: #1a0903;
@@ -221,16 +238,16 @@
     }
 
     nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 4px 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
       margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid var(--line);
       font-size: 12.5px;
+      text-align: center;
     }
-    nav a { color: var(--soft); text-decoration: none; padding: 4px 8px; border-radius: 7px; }
+    nav a { color: var(--soft); text-decoration: none; padding: 5px 8px; border-radius: 7px; }
     nav a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.04); }
     nav a.on { color: var(--g); background: var(--g-soft); font-weight: 500; }
     .mob-nav { display: none; }
@@ -274,31 +291,29 @@
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 24px 0 4px;
+      gap: 16px;
+      margin: 26px 0 6px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
     }
     .stats a {
       display: block;
       text-decoration: none;
-      background: linear-gradient(155deg, rgba(44, 30, 23, 0.8), rgba(24, 18, 15, 0.88));
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-      transition: transform .2s, border-color .2s;
+      padding: 4px 0;
+      transition: transform .2s;
     }
-    .stats a:hover { transform: translateY(-3px); border-color: var(--line-strong); }
-    .stats i { font-style: normal; font-size: 20px; display: block; margin-bottom: 4px; }
-    .stats b { display: block; font-size: 2.1rem; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
-    .stats strong { display: block; color: var(--g); font-size: 13.5px; margin-top: 2px; }
+    .stats a:hover { transform: translateY(-2px); }
+    .stats b { display: block; font-size: 2.3rem; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .stats strong { display: block; color: var(--g); font-size: 13.5px; font-weight: 600; margin-top: 4px; }
     .stats span { display: block; font-size: 12px; color: var(--soft); margin-top: 2px; }
 
     /* Sections */
-    section { padding-top: 46px; scroll-margin-top: 20px; }
+    section { padding-top: 60px; scroll-margin-top: 20px; }
     section h2 {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 500;
       letter-spacing: -0.01em;
-      margin: 0 0 16px;
+      margin: 0 0 18px;
       display: flex;
       align-items: center;
       gap: 14px;
@@ -310,8 +325,8 @@
       background: linear-gradient(90deg, var(--line-strong), transparent);
     }
 
-    /* Visuals First: Gallery & Video */
-    .gal { display: grid; gap: 14px; }
+    /* Gallery: 1 large featured photo + smaller grid */
+    .gal { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     figure {
       margin: 0;
       background: var(--card);
@@ -320,6 +335,7 @@
       overflow: hidden;
       transition: border-color .25s, transform .25s;
     }
+    figure:first-child { grid-column: 1 / -1; }
     figure:hover { border-color: var(--line-strong); transform: translateY(-2px); }
     figure img {
       display: block;
@@ -330,6 +346,7 @@
       cursor: zoom-in;
       transition: transform .35s ease;
     }
+    figure:first-child img { aspect-ratio: 16 / 9; }
     figure:hover img { transform: scale(1.02); }
     figcaption { padding: 10px 14px; font-size: 13px; color: var(--soft); border-top: 1px solid var(--line); }
 
@@ -431,28 +448,58 @@
     .yt-foot p { margin: 0; }
     .yt { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 14px; }
 
-    /* Practice */
-    .practice-card {
+    /* Practice: 4-card grid + skill chips */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .p-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
+      border-radius: 14px;
+      padding: 15px 16px;
+      transition: border-color .2s, transform .2s;
     }
-    .practice-card > p:first-child { margin-top: 0; color: var(--soft); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+    .p-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+    .p-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--g-soft);
+      border: 1px solid rgba(224, 122, 83, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--g);
+      flex-shrink: 0;
+    }
+    .p-ico svg { display: block; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .p-card strong { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 2px; }
+    .p-card span { display: block; font-size: 13px; color: var(--soft); line-height: 1.45; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
     .chips span {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, 0.025);
       border-radius: 999px;
-      padding: 5px 13px;
-      font-size: 13px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      white-space: nowrap;
     }
-    .chips span::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--sage); }
+    @media (min-width: 640px) and (max-width: 1020px) {
+      .chips { display: grid; grid-template-columns: repeat(3, max-content); gap: 8px; }
+    }
+    .chips span::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--g); }
     .practice-links {
-      margin: 16px 0 0;
+      margin: 14px 0 0;
       padding-top: 12px;
       border-top: 1px solid var(--line);
       display: flex;
@@ -462,34 +509,115 @@
       font-size: 13px;
       color: var(--soft);
     }
-    .faq-wrap {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
+
+    /* Education Vertical Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
       display: grid;
-      gap: 8px;
+      gap: 14px;
     }
-    .faq-item {
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--g), var(--line-strong) 55%, rgba(224, 122, 83, 0.1));
+      border-radius: 2px;
+    }
+    .tl-item {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -20px;
+      top: 19px;
+      width: 10px;
+      height: 10px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--g);
+      box-shadow: 0 0 0 3px rgba(224, 122, 83, 0.16);
+      transition: background-color .65s ease, box-shadow .65s ease, transform .65s ease;
+    }
+    .tl-item.filled::before {
+      background: var(--g);
+      box-shadow: 0 0 0 4px rgba(224, 122, 83, 0.28);
+      transform: translateX(-50%) scale(1.12);
+    }
+
+    /* Featured Case Reports */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .feat-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color .2s, transform .2s;
+    }
+    .feat-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+    .feat-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .feat-card h3 { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+    .feat-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--soft); }
+    .ref-list {
+      list-style: none;
+      counter-reset: ref;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+    .ref-list .row-item {
+      counter-increment: ref;
+    }
+    .ref-list .row-main::before {
+      content: '[' counter(ref) '] ';
+      color: var(--g);
+      font-weight: 700;
+      font-size: 13px;
+      margin-right: 4px;
+    }
+    .ref-list .pub-title { display: inline; }
+
+    /* Camps Grid */
+    .camp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .camp-card {
+      background: var(--card);
       border: 1px solid var(--line);
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.02);
-      padding: 10px 14px;
-    }
-    .faq-item summary {
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--ink);
-      list-style: none;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after { content: '+'; color: var(--g); font-weight: 700; font-size: 16px; }
-    .faq-item[open] summary::after { content: '−'; }
-    .faq-item p { margin: 8px 0 2px; font-size: 13.5px; color: var(--soft); line-height: 1.55; }
 
     /* Clean Hairline Timeline & Lists (De-cluttered!) */
     .hairline-list {
@@ -531,7 +659,7 @@
       font-size: 11px;
       font-weight: 500;
     }
-    .sage-badge { color: var(--sage); background: var(--sage-soft); border-color: var(--sage-line); }
+    .sage-badge { color: var(--g); background: var(--g-soft); border-color: rgba(224, 122, 83, 0.28); }
     .dist {
       display: inline-block;
       margin-left: 6px;
@@ -650,19 +778,20 @@
 
     .cert-extra { display: none; }
     .certs-expanded .cert-extra { display: flex; }
+    .camp-toggle-btn { display: none; }
     .show-more-btn {
       margin-top: 14px;
       font: inherit;
       font-size: 13.5px;
       font-weight: 500;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.03);
+      color: var(--g);
+      background: rgba(224, 122, 83, 0.08);
       border: 1px solid var(--line-strong);
       border-radius: 999px;
       padding: 8px 18px;
       cursor: pointer;
     }
-    .show-more-btn:hover { background: var(--g-soft); border-color: var(--g); color: var(--g); }
+    .show-more-btn:hover { background: var(--g); color: #1a0903; border-color: var(--g); }
 
     /* Registration */
     .reg {
@@ -703,20 +832,7 @@
     .reg .reg-link:hover { background: var(--g); color: #1a0903; border-color: var(--g); }
 
     /* Contact */
-    .consult-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: var(--sage-soft);
-      border: 1px solid var(--sage-line);
-      color: var(--ink);
-      font-size: 13.5px;
-      margin: 8px 0 14px;
-    }
-    .consult-note::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--sage); flex-shrink: 0; }
-    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin: 0 0 14px; }
+    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin: 16px 0 14px; }
     .links a {
       display: flex;
       align-items: center;
@@ -801,7 +917,7 @@
       gap: 8px;
     }
 
-    .bar { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--g), var(--sage)); width: 0; z-index: 20; }
+    .bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--g); width: 0; z-index: 20; }
     .top {
       position: fixed;
       right: 18px;
@@ -836,10 +952,28 @@
       .gal { grid-template-columns: 1fr 1fr; }
       .gal figure:first-child { grid-column: 1 / -1; }
     }
+    @media (min-width: 821px) {
+      aside .badge, aside .sub-cred {
+        transition: opacity .35s ease, visibility .35s ease;
+      }
+      aside.hide-role .badge, aside.hide-role .sub-cred {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
+    @media (max-width: 1280px) { .side-mark { display: none; } }
     @media (max-width: 820px) {
       .w { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 16px; }
       aside { position: static; }
-      .row-item { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .practice-grid, .featured-grid, .camp-grid, .gal { grid-template-columns: 1fr; }
+      figure:first-child { grid-column: auto; }
+      .tl-item, .row-item { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .camp-extra { display: none; }
+      .camps-expanded .camp-extra { display: flex; }
+      .camp-toggle-btn { display: inline-block; }
+      .cert-mob-extra { display: none; }
+      .certs-expanded .cert-mob-extra { display: flex; }
       .mob-nav {
         display: flex;
         position: sticky;
@@ -864,7 +998,7 @@
       body { background: #fff; }
       .w { display: block; padding: 0; }
       aside { position: static; border: 1px solid #ccc; margin-bottom: 20px; box-shadow: none; }
-      .bar, .top, .filter, .skip, #video, #gallery, nav, .mob-nav, .reg .reg-link, .btn, .tabs, .show-more-btn { display: none !important; }
+      .bar, .top, .filter, .skip, #video, #gallery, nav, .mob-nav, .reg .reg-link, .btn, .tabs, .show-more-btn, .side-mark { display: none !important; }
       .tab-panel[hidden], .cert-extra { display: block !important; }
       .cert-extra { display: flex !important; }
     }
@@ -895,14 +1029,14 @@
       <a class="reg-pill" href="#registration">TNBIM Reg. No. <strong>2422</strong></a>
       <div class="soc" aria-label="Social and contact links">
         <a href="mailto:sailash1999@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></a>
-        <a href="https://wa.me/919445635034?text=Hello%20Dr.%20Sailash%2C%20I%20would%20like%20to%20inquire%20about%20a%20consultation." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8A9 9 0 1 1 7.8 20.35L3 21z"/><path d="M9.5 8.5c.3-.6.7-.6 1-.6h.7c.2 0 .5.1.6.4l.8 1.9c.1.2.1.5-.1.7l-.6.7c-.2.2-.2.4-.1.6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.7-.6c.2-.2.5-.2.7-.1l1.9.8c.3.1.4.4.4.6v.7c0 .3 0 .7-.6 1-.6.3-1.9.5-3.7-.2-1.8-.7-3.6-2.5-4.3-4.3-.7-1.8-.5-3.1-.2-3.7z" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://wa.me/919445635034" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8A9 9 0 1 1 7.8 20.35L3 21z"/><path d="M9.5 8.5c.3-.6.7-.6 1-.6h.7c.2 0 .5.1.6.4l.8 1.9c.1.2.1.5-.1.7l-.6.7c-.2.2-.2.4-.1.6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.7-.6c.2-.2.5-.2.7-.1l1.9.8c.3.1.4.4.4.6v.7c0 .3 0 .7-.6 1-.6.3-1.9.5-3.7-.2-1.8-.7-3.6-2.5-4.3-4.3-.7-1.8-.5-3.1-.2-3.7z" fill="currentColor" stroke="none"/></svg></a>
         <a href="tel:+917010286247" aria-label="Call" title="Call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4c0 2-2 3-4 3C9 20 4 15 3 7c0-2 1-4 3-4z"/></svg></a>
         <a href="https://www.youtube.com/@Ayurvedha" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 6.8a2.8 2.8 0 0 0-2-2C18.8 4.3 12 4.3 12 4.3s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.2 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.2z"/><path d="M9.8 15.2V8.8L15.5 12l-5.7 3.2z" fill="currentColor" stroke="none"/></svg></a>
-        <a href="https://www.linkedin.com/in/dr-sailash-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.5 17.5H6V10h2.5v7.5zM7.25 8.8a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9zM18 17.5h-2.5v-3.9c0-.9 0-2.1-1.3-2.1s-1.5 1-1.5 2v4H10.2V10h2.4v1h.1c.3-.6 1.1-1.3 2.3-1.3 2.5 0 3 1.6 3 3.8v4z" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.linkedin.com/in/dr-sailash-m" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.5M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg></a>
+        <a href="https://orcid.org/0009-0005-8732-9419" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 10.5v5.5M8.5 8v.4M11.5 10.5v5.5h2.2a2.75 2.75 0 0 0 0-5.5h-2.2z"/></svg></a>
       </div>
       <div class="btn">
-        <a href="https://orcid.org/0009-0005-8732-9419" target="_blank" rel="noopener noreferrer">ORCID</a>
-        <button type="button" onclick="window.print()">Save CV (PDF)</button>
+        <a href="assets/Dr-Sailash-M-CV.pdf" download>Download CV</a>
         <a class="primary-cta" href="#contact">Contact me</a>
       </div>
       <nav aria-label="Primary">
@@ -913,32 +1047,26 @@
         <a href="#gallery">Gallery</a>
         <a href="#video">YouTube</a>
         <a href="#registration">Registration</a>
+        <a href="#contact">Contact</a>
       </nav>
     </aside>
 
     <div>
       <header>
-        <div class="ban-wrap">
-          <img class="ban" src="assets/ot-banner.webp" alt="Dr. Sailash’s surgical team at work in the operation theatre" decoding="async" fetchpriority="high">
-        </div>
-        <p class="kicker">👋 Say hello</p>
         <h1>I’m Dr. Sailash M,<span id="role">Ayurvedic Surgeon</span>MS (Shalya Tantra).</h1>
         <p class="intro">Bridging Ayurveda with surgical precision. I work in wound management and proctology, treating the root cause of ailments and not just the symptoms.</p>
         <div class="stats">
           <a href="#work" data-jump-tab="tab-research">
-            <i aria-hidden="true">📄</i>
             <b data-n="8">8</b>
             <strong>Research works</strong>
             <span>Thesis, case reports &amp; papers</span>
           </a>
           <a href="#awards">
-            <i aria-hidden="true">🏅</i>
             <b data-n="3">3</b>
             <strong>Awards</strong>
             <span>Gold, silver &amp; best PG scholar</span>
           </a>
           <a href="#work" data-jump-tab="tab-certs">
-            <i aria-hidden="true">🎓</i>
             <b data-n="40">40</b>
             <strong>Certifications</strong>
             <span>Verified clinical &amp; public health</span>
@@ -950,99 +1078,92 @@
         <!-- 1. Clinical Practice -->
         <section id="practice">
           <h2>Clinical practice</h2>
-          <div class="practice-card">
-            <p>Wound management for diabetic and varicose ulcers, pain management with Viddha and Agnikarma, Ksharasutra therapy for fistula-in-ano, Jalaukavacharana (leech therapy) in skin disorders, and surgical care for haemorrhoids and fissure-in-ano.</p>
-            <p class="chips">
-              <span>Haemorrhoidectomy</span>
-              <span>Fistulectomy</span>
-              <span>Fistulotomy</span>
-              <span>MIKST</span>
-              <span>IFTAK</span>
-              <span>Sphincterotomy</span>
-              <span>Drug Standardization</span>
-              <span>Quality Control</span>
-            </p>
-            <div class="practice-links">
-              <span>Published clinical cases:</span>
-              <a class="paper-link" href="https://ijcrt.org/viewpaperforall.php?paper=IJCRT2607234" target="_blank" rel="noopener noreferrer">Varicose ulcer (IJCRT) ↗</a>
-              <a class="paper-link" href="https://doi.org/10.46607/iamj3714062026" target="_blank" rel="noopener noreferrer">Siragata Vrana (IAMJ) ↗</a>
-              <a class="paper-link" href="https://rjwave.org/jaafr/viewpaperforall.php?paper=JAAFR2612077" target="_blank" rel="noopener noreferrer">Rectal prolapse &amp; haemorrhoids (JAAFR) ↗</a>
+          <div class="practice-grid">
+            <div class="p-card">
+              <div class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 3.5l1 1a2.1 2.1 0 0 1 0 3L8 20H4v-4L16.5 3.5a2.1 2.1 0 0 1 3 0zM14 6l4 4"/></svg></div>
+              <div><strong>Anorectal surgery</strong><span>Haemorrhoids, fissure-in-ano, Ksharasutra for fistula-in-ano</span></div>
             </div>
-            <div class="faq-wrap">
-              <details class="faq-item">
-                <summary>What is Ksharasutra therapy for fistula-in-ano?</summary>
-                <p>Ksharasutra is a minimally invasive Ayurvedic medicated seton procedure that gradually cuts and heals the fistula tract while preserving sphincter control and minimizing recurrence.</p>
-              </details>
-              <details class="faq-item">
-                <summary>How do MIKST and IFTAK procedures work?</summary>
-                <p>MIKST (Minimally Invasive Ksharasutra Technique) and IFTAK (Interception of Fistulous Tract with Application of Ksharasutra) target the primary internal opening and cryptoglandular infection with smaller wounds and faster recovery.</p>
-              </details>
-              <details class="faq-item">
-                <summary>How are chronic diabetic and varicose ulcers managed?</summary>
-                <p>Ulcers are managed through integrative Shodhana (wound cleansing and debridement) and Ropana (healing formulations such as Jatyadi Taila and Anubhoota Yoga), addressing underlying venous or metabolic factors.</p>
-              </details>
+            <div class="p-card">
+              <div class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/></svg></div>
+              <div><strong>Wound care</strong><span>Diabetic and varicose ulcers</span></div>
+            </div>
+            <div class="p-card">
+              <div class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+              <div><strong>Pain management</strong><span>Viddha and Agnikarma</span></div>
+            </div>
+            <div class="p-card">
+              <div class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.7c4 4.8 6 8.3 6 11.3a6 6 0 1 1-12 0c0-3 2-6.5 6-11.3z"/></svg></div>
+              <div><strong>Leech therapy</strong><span>Jalaukavacharana for skin disorders</span></div>
             </div>
           </div>
+          <p class="chips">
+            <span>Haemorrhoidectomy</span>
+            <span>Fistulectomy</span>
+            <span>Fistulotomy</span>
+            <span>MIKST</span>
+            <span>IFTAK</span>
+            <span>Sphincterotomy</span>
+          </p>
         </section>
 
-        <!-- 2. Education & Training -->
+        <!-- 2. Education & Training (Newest First Vertical Timeline) -->
         <section id="training">
           <h2>Education and training</h2>
-          <ul class="hairline-list">
-            <li class="row-item">
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="row-main">
+                <span class="pub-title">Observership and Training: Surgical Oncology &amp; Surgical Gastroenterology <small>Training</small></span>
+                <span class="org">Kalaignar Centenary Super Speciality Hospital (KCSSH), Chennai · Exposure to open and laparoscopic GI/oncology procedures</span>
+              </div>
+              <time>Jan–Mar 2026</time>
+            </div>
+            <div class="tl-item">
               <div class="row-main">
                 <span class="pub-title">MS (Shalya Tantra) <small>PG Degree</small></span>
                 <span class="org">Ayurveda Mahavidyalaya and Hospital, Hubballi (RGUHS) · Wound care, proctology &amp; Dushta Vrana dissertation</span>
               </div>
               <time>2023–2026</time>
-            </li>
-            <li class="row-item">
+            </div>
+            <div class="tl-item">
               <div class="row-main">
-                <span class="pub-title">Surgical posting: Surgical Oncology &amp; Gastroenterology <small class="sage-badge">Rotation</small></span>
-                <span class="org">Kalaignar Centenary Super Speciality Hospital (KCSSH), Chennai · Open &amp; laparoscopic GI/oncology procedures</span>
-              </div>
-              <time>Jan–Mar 2026</time>
-            </li>
-            <li class="row-item">
-              <div class="row-main">
-                <span class="pub-title">Ayurvedic physician <small class="sage-badge">Practice</small></span>
+                <span class="pub-title">Ayurvedic physician <small>Practice</small></span>
                 <span class="org">Asha Ayurveda Clinic and Therapy Center, Chennai</span>
               </div>
               <time>Feb–Nov 2023</time>
-            </li>
-            <li class="row-item">
+            </div>
+            <div class="tl-item">
               <div class="row-main">
                 <span class="pub-title">BAMS <small>UG Degree</small></span>
                 <span class="org">Sri Sairam Ayurveda Medical College &amp; Research Centre, Chennai (TNMGRMU)</span>
               </div>
               <time>2016–2023</time>
-            </li>
-          </ul>
+            </div>
+          </div>
           <details class="more-box">
             <summary>Show 3 clinical rotations &amp; internships (2022–2024) ▾</summary>
-            <ul class="hairline-list">
-              <li class="row-item">
+            <div class="timeline">
+              <div class="tl-item">
                 <div class="row-main">
                   <span class="pub-title">Radiology posting</span>
                   <span class="org">Vachana Diagnostics Centre, Hubli · X-ray, USG &amp; CT/MRI preoperative correlation</span>
                 </div>
                 <time>Feb–Mar 2024</time>
-              </li>
-              <li class="row-item">
+              </div>
+              <div class="tl-item">
                 <div class="row-main">
                   <span class="pub-title">Pharmaceutical &amp; drug manufacturing internship</span>
                   <span class="org">IMPCOPS, Chennai · ASU formulation production, drug standardization &amp; quality control</span>
                 </div>
                 <time>Dec 2022–Jan 2023</time>
-              </li>
-              <li class="row-item">
+              </div>
+              <div class="tl-item">
                 <div class="row-main">
                   <span class="pub-title">Clinical intern / surgical observer</span>
                   <span class="org">Sri Chakra Multispeciality Hospital, Chennai · General &amp; vascular surgery, 24/7 emergency &amp; trauma</span>
                 </div>
                 <time>Oct–Nov 2022</time>
-              </li>
-            </ul>
+              </div>
+            </div>
           </details>
         </section>
 
@@ -1090,16 +1211,6 @@
               </div>
               <time>Jul 2025</time>
             </li>
-            <li class="row-item">
-              <div class="award-row">
-                <span class="award-thumb-empty" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
-                <div class="row-main">
-                  <span class="pub-title">Paper presented — Impact of liver disorders on reproductive health</span>
-                  <span class="cert-sub">Yakrut Prabodhini 2024 National Seminar, Sri Jayendra Saraswathi Ayurveda College, Chennai</span>
-                </div>
-              </div>
-              <time>Jul 2024</time>
-            </li>
           </ul>
         </section>
 
@@ -1113,86 +1224,91 @@
           </div>
 
           <div class="tab-panel" id="tab-research" role="tabpanel" aria-labelledby="btn-tab-research">
-            <ul class="hairline-list">
+            <div class="featured-grid">
+              <article class="feat-card">
+                <div>
+                  <div class="feat-top"><small>Case report</small><time>2026</time></div>
+                  <h3 style="margin-top:8px">Integrative management of rectal prolapse with internal haemorrhoids using Apamarga Pratisaraniya Kshara and the Thiersch procedure</h3>
+                </div>
+                <div class="feat-foot">
+                  <span><em>JAAFR</em></span>
+                  <a class="paper-link" href="https://rjwave.org/jaafr/viewpaperforall.php?paper=JAAFR2612077" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
+                </div>
+              </article>
+              <article class="feat-card">
+                <div>
+                  <div class="feat-top"><small>Case report</small><time>2026</time></div>
+                  <h3 style="margin-top:8px">Ayurvedic management of a chronic varicose ulcer (Dushta Vrana)</h3>
+                </div>
+                <div class="feat-foot">
+                  <span><em>IJCRT</em></span>
+                  <a class="paper-link" href="https://ijcrt.org/viewpaperforall.php?paper=IJCRT2607234" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
+                </div>
+              </article>
+              <article class="feat-card">
+                <div>
+                  <div class="feat-top"><small>Case study</small><time>2026</time></div>
+                  <h3 style="margin-top:8px">Integrative wound management for Siragata Vrana using Shodhana and Ropana principles</h3>
+                </div>
+                <div class="feat-foot">
+                  <span><em>IAMJ</em></span>
+                  <a class="paper-link" href="https://doi.org/10.46607/iamj3714062026" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
+                </div>
+              </article>
+            </div>
+            <ol class="ref-list">
               <li class="row-item">
                 <div class="row-main">
-                  <span class="pub-title">A comparative clinical study to evaluate the efficacy of Anubhoota Yoga and Jatyadi Taila in the management of Dushta Vrana</span>
-                  <span class="pub-meta"><small>Thesis</small><span>RGUHS (Ayurveda Dhanvantari, Shalya Tantra Samanya)</span></span>
+                  <span class="pub-title">A comparative clinical study to evaluate the efficacy of Anubhoota Yoga and Jatyadi Taila in the management of Dushta Vrana.</span>
+                  <span class="pub-meta"><small>Thesis</small><span><em>RGUHS (Ayurveda Dhanvantari, Shalya Tantra Samanya)</em></span></span>
                 </div>
                 <time>2026</time>
               </li>
               <li class="row-item">
                 <div class="row-main">
-                  <span class="pub-title">Integrative management of rectal prolapse with internal haemorrhoids using Apamarga Pratisaraniya Kshara and the Thiersch procedure: a case report</span>
-                  <span class="pub-meta"><small>Case report</small><span>JAAFR</span><a class="paper-link" href="https://rjwave.org/jaafr/viewpaperforall.php?paper=JAAFR2612077" target="_blank" rel="noopener noreferrer">Read paper ↗</a></span>
+                  <span class="pub-title">Success and recurrence rates in fistula-in-ano: systematic review and meta-analysis protocol.</span>
+                  <span class="pub-meta"><small>Protocol</small><span><em>PROSPERO</em></span><a class="paper-link" href="https://www.crd.york.ac.uk/PROSPERO/view/CRD420261451793" target="_blank" rel="noopener noreferrer">CRD420261451793 ↗</a></span>
                 </div>
                 <time>2026</time>
               </li>
               <li class="row-item">
                 <div class="row-main">
-                  <span class="pub-title">Success and recurrence rates in fistula-in-ano: systematic review and meta-analysis protocol</span>
-                  <span class="pub-meta"><small>Protocol</small><span>PROSPERO</span><a class="paper-link" href="https://www.crd.york.ac.uk/PROSPERO/view/CRD420261451793" target="_blank" rel="noopener noreferrer">CRD420261451793 ↗</a></span>
-                </div>
-                <time>2026</time>
-              </li>
-              <li class="row-item">
-                <div class="row-main">
-                  <span class="pub-title">Ayurvedic management of a chronic varicose ulcer (Dushta Vrana): a case report</span>
-                  <span class="pub-meta"><small>Case report</small><span>IJCRT</span><a class="paper-link" href="https://ijcrt.org/viewpaperforall.php?paper=IJCRT2607234" target="_blank" rel="noopener noreferrer">Read paper ↗</a></span>
-                </div>
-                <time>2026</time>
-              </li>
-              <li class="row-item">
-                <div class="row-main">
-                  <span class="pub-title">Integrative wound management for Siragata Vrana using Shodhana and Ropana principles: a case study</span>
-                  <span class="pub-meta"><small>Case study</small><span>IAMJ</span><a class="paper-link" href="https://doi.org/10.46607/iamj3714062026" target="_blank" rel="noopener noreferrer">Read paper ↗</a></span>
-                </div>
-                <time>2026</time>
-              </li>
-              <li class="row-item">
-                <div class="row-main">
-                  <span class="pub-title">Evidence-based Ayurveda in chronic myeloid leukemia</span>
-                  <span class="pub-meta"><small>Conference</small><span>National Arogya Expo &amp; AYUSH Conclave, Chennai</span></span>
+                  <span class="pub-title">Evidence-based Ayurveda in chronic myeloid leukemia.</span>
+                  <span class="pub-meta"><small>Conference</small><span><em>National Arogya Expo &amp; AYUSH Conclave</em>, Chennai</span></span>
                 </div>
                 <time>Jan 2026</time>
               </li>
               <li class="row-item">
                 <div class="row-main">
-                  <span class="pub-title">Optimizing Taila uttarabasti in cystitis: a case study of symptom modulation &amp; retention dynamics</span>
-                  <span class="pub-meta"><small>Conference</small><span>Gavi Deepthi-2K25 · Koushalya Bharati 2.0, Koppal</span><button type="button" class="paper-link cert-btn" data-cert="assets/cert-kowshalya-paper.webp" data-alt="Gavi Deepthi-2K25 Koushalya Bharati 2.0 Paper Presentation Certificate">Certificate ↗</button></span>
+                  <span class="pub-title">Optimizing Taila uttarabasti in cystitis: a case study of symptom modulation &amp; retention dynamics.</span>
+                  <span class="pub-meta"><small>Conference</small><span><em>Gavi Deepthi-2K25 · Koushalya Bharati 2.0</em>, Koppal</span><button type="button" class="paper-link cert-btn" data-cert="assets/cert-kowshalya-paper.webp" data-alt="Gavi Deepthi-2K25 Koushalya Bharati 2.0 Paper Presentation Certificate">Certificate ↗</button></span>
                 </div>
                 <time>Oct 2025</time>
               </li>
               <li class="row-item">
                 <div class="row-main">
-                  <span class="pub-title">Impact of liver disorders on reproductive health</span>
-                  <span class="pub-meta"><small>Conference</small><span>Yakrut Prabodhini 2024, Sri Jayendra Saraswathi Ayurveda College, Chennai</span></span>
+                  <span class="pub-title">Impact of liver disorders on reproductive health.</span>
+                  <span class="pub-meta"><small>Conference</small><span><em>Yakrut Prabodhini 2024</em>, Sri Jayendra Saraswathi Ayurveda College, Chennai</span></span>
                 </div>
                 <time>Jul 2024</time>
               </li>
-            </ul>
+            </ol>
           </div>
 
           <div class="tab-panel" id="tab-camps" role="tabpanel" aria-labelledby="btn-tab-camps" hidden>
-            <ul class="hairline-list">
-              <li class="row-item"><div class="row-main"><span class="pub-title">Special health check-up camp</span><span class="cert-sub">Shreya Foundation</span></div><time>2025</time></li>
-              <li class="row-item"><div class="row-main"><span class="pub-title">Health camp</span><span class="cert-sub">Kandan Koppa Old Age Home</span></div><time>2025</time></li>
-              <li class="row-item"><div class="row-main"><span class="pub-title">Anorectal diseases and chronic ulcers camp</span><span class="cert-sub">Saunshi</span></div><time>2025</time></li>
-              <li class="row-item"><div class="row-main"><span class="pub-title">Circumcision camp</span><span class="cert-sub">Ranebennur</span></div><time>2025</time></li>
-              <li class="row-item"><div class="row-main"><span class="pub-title">Musculoskeletal disorders camp</span><span class="cert-sub">Shiggaon</span></div><time>2024</time></li>
-              <li class="row-item"><div class="row-main"><span class="pub-title">Mega health check-up camp</span><span class="cert-sub">Prime Fuel Auto LPG</span></div><time>2024</time></li>
+            <ul class="camp-grid" id="camp-list">
+              <li class="camp-card"><div class="row-main"><span class="pub-title">Special health check-up camp</span><span class="pub-meta"><span>Shreya Foundation</span><button type="button" class="paper-link cert-btn" data-cert="assets/camp-shreya-cert.webp" data-alt="Certificate of Recognition — Mega Free Health Check-Up Camp, Shreya Janaseva Foundation & Global Educare Foundation, Hubli (Aug 2025)">Certificate ↗</button></span></div><time>2025</time></li>
+              <li class="camp-card"><div class="row-main"><span class="pub-title">Health camp</span><span class="pub-meta"><span>Kandan Koppa Old Age Home</span><button type="button" class="paper-link cert-btn" data-cert="assets/camp-kadankoppa.webp" data-alt="Health camp at Kandan Koppa Old Age Home, Karnataka">Photo ↗</button></span></div><time>2025</time></li>
+              <li class="camp-card camp-extra"><div class="row-main"><span class="pub-title">Anorectal diseases and chronic ulcers camp</span><span class="pub-meta"><span>Saunshi</span><button type="button" class="paper-link cert-btn" data-cert="assets/camp-saunshi-news.webp" data-alt="Newspaper coverage of Saunshi anorectal diseases and chronic ulcers camp (May 2025)">Press clip ↗</button></span></div><time>2025</time></li>
+              <li class="camp-card camp-extra"><div class="row-main"><span class="pub-title">Circumcision camp</span><span class="pub-meta"><span>Ranebennur</span><button type="button" class="paper-link cert-btn" data-cert="assets/camp-ranebennur-letter.webp" data-alt="Letter of Appreciation — Free Circumcision Camp, Anjuman-E-Islam Ranebennur (May 2025)">Letter ↗</button></span></div><time>2025</time></li>
+              <li class="camp-card camp-extra"><div class="row-main"><span class="pub-title">Musculoskeletal disorders camp</span><span class="cert-sub">Shiggaon</span></div><time>2024</time></li>
+              <li class="camp-card camp-extra"><div class="row-main"><span class="pub-title">Mega health check-up camp</span><span class="cert-sub">Prime Fuel Auto LPG</span></div><time>2024</time></li>
             </ul>
+            <button type="button" class="show-more-btn camp-toggle-btn" id="toggle-camps">Show all 6 camps ▾</button>
           </div>
 
           <div class="tab-panel" id="tab-certs" role="tabpanel" aria-labelledby="btn-tab-certs" hidden>
             <ul class="hairline-list" id="cert-list">
-              <li class="row-item" data-cat="Digital Skills">
-                <div class="row-main">
-                  <span class="pub-title">Digital Mitra</span>
-                  <span class="cert-sub">NASSCOM · Skill India Digital Hub · 2026-06</span>
-                </div>
-                <div class="row-end"><span class="muted-tag">Skill India</span></div>
-              </li>
               <li class="row-item" data-cat="Anatomy & Clinical">
                 <div class="row-main">
                   <span class="pub-title">Anatomy: Musculoskeletal and Integumentary Systems</span>
@@ -1207,21 +1323,98 @@
                 </div>
                 <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/ZN6WL62P34X2" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
-              <li class="row-item" data-cat="Pediatrics & Dev">
+              <li class="row-item" data-cat="Anatomy & Clinical">
+                <div class="row-main">
+                  <span class="pub-title">Anatomy: Gastrointestinal, Reproductive and Endocrine Systems</span>
+                  <span class="cert-sub">University of Michigan · 2020-06</span>
+                </div>
+                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/QD6KWGRPC465" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+              </li>
+              <li class="row-item" data-cat="Emergency & Safety">
+                <div class="row-main">
+                  <span class="pub-title">EMT Foundations</span>
+                  <span class="cert-sub">University of Colorado System · 2020-06</span>
+                </div>
+                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/T78E3MEUCNJN" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+              </li>
+              <li class="row-item" data-cat="Emergency & Safety">
+                <div class="row-main">
+                  <span class="pub-title">Medical Emergencies: CPR, Toxicology, and Wilderness</span>
+                  <span class="cert-sub">University of Colorado System · 2020-06</span>
+                </div>
+                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/CGKRRBEHCAM7" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+              </li>
+              <li class="row-item" data-cat="Emergency & Safety">
+                <div class="row-main">
+                  <span class="pub-title">Patient Safety and Quality Improvement: Developing a Systems View (Patient Safety I)</span>
+                  <span class="cert-sub">Johns Hopkins University · 2020-06</span>
+                </div>
+                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/2A4EJZ2ZCZ9T" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+              </li>
+              <li class="row-item" data-cat="Oncology & Clinical">
+                <div class="row-main">
+                  <span class="pub-title">Introduction to the Biology of Cancer <span class="dist">With Honors</span></span>
+                  <span class="cert-sub">Johns Hopkins University · 2020-06</span>
+                </div>
+                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/FUBY5HEYJMLK" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+              </li>
+              <li class="row-item" data-cat="Public Health">
+                <div class="row-main">
+                  <span class="pub-title">Essential Epidemiologic Tools for Public Health Practice</span>
+                  <span class="cert-sub">Johns Hopkins University · 2020-06</span>
+                </div>
+                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/YSEMMXUYGYYP" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+              </li>
+              <li class="row-item cert-extra" data-cat="Public Health">
+                <div class="row-main">
+                  <span class="pub-title">Health Systems Development: A Focus on Health Service Delivery and Human Resources for Health</span>
+                  <span class="cert-sub">Imperial College London · 2020-07</span>
+                </div>
+                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/8QKRVG8FM8KT" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+              </li>
+              <li class="row-item cert-extra" data-cat="Oncology & Clinical">
+                <div class="row-main">
+                  <span class="pub-title">Cancer Prevention Web-Based Activity</span>
+                  <span class="cert-sub">University of Virginia · 2020-06</span>
+                </div>
+                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/YPHNQBXDXUXJ" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+              </li>
+              <li class="row-item cert-extra" data-cat="Pharmacology">
+                <div class="row-main">
+                  <span class="pub-title">Drug Discovery</span>
+                  <span class="cert-sub">University of California San Diego · 2020-06</span>
+                </div>
+                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/PHNUJX99BUM8" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+              </li>
+              <li class="row-item cert-extra" data-cat="Mental & Preventive">
+                <div class="row-main">
+                  <span class="pub-title">Hacking Exercise For Health. The surprising new science of fitness.</span>
+                  <span class="cert-sub">McMaster University · 2020-06</span>
+                </div>
+                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/NS3M5E4S78UC" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
+              </li>
+              <li class="row-item cert-extra" data-cat="Digital Skills">
+                <div class="row-main">
+                  <span class="pub-title">Digital Mitra</span>
+                  <span class="cert-sub">NASSCOM · Skill India Digital Hub · 2026-06</span>
+                </div>
+                <div class="row-end"><span class="muted-tag">Skill India</span></div>
+              </li>
+              <li class="row-item cert-extra" data-cat="Pediatrics & Dev">
                 <div class="row-main">
                   <span class="pub-title">Children Acquiring Literacy Naturally</span>
                   <span class="cert-sub">University of California, Santa Cruz · 2020-07</span>
                 </div>
                 <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/YQPRN3UVPXRR" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
-              <li class="row-item" data-cat="Public Health">
+              <li class="row-item cert-extra" data-cat="Public Health">
                 <div class="row-main">
                   <span class="pub-title">Health Systems Development <span class="dist">Specialization (3 Courses)</span></span>
                   <span class="cert-sub">Imperial College London · 2020-07</span>
                 </div>
                 <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/specialization/8SQGMPXKHATE" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
-              <li class="row-item" data-cat="Public Health">
+              <li class="row-item cert-extra" data-cat="Public Health">
                 <div class="row-main">
                   <span class="pub-title">Health Systems Development: Introduction to Health Systems</span>
                   <span class="cert-sub">Imperial College London · 2020-07</span>
@@ -1234,13 +1427,6 @@
                   <span class="cert-sub">Imperial College London · 2020-07</span>
                 </div>
                 <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/8S8W7SHA7BDL" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Public Health">
-                <div class="row-main">
-                  <span class="pub-title">Health Systems Development: A Focus on Health Service Delivery and Human Resources for Health</span>
-                  <span class="cert-sub">Imperial College London · 2020-07</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/8QKRVG8FM8KT" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
               <li class="row-item cert-extra" data-cat="Oncology & Clinical">
                 <div class="row-main">
@@ -1277,33 +1463,12 @@
                 </div>
                 <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/HR6WFVQ9YMP5" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
-              <li class="row-item cert-extra" data-cat="Emergency & Safety">
-                <div class="row-main">
-                  <span class="pub-title">Patient Safety and Quality Improvement: Developing a Systems View (Patient Safety I)</span>
-                  <span class="cert-sub">Johns Hopkins University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/2A4EJZ2ZCZ9T" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
               <li class="row-item cert-extra" data-cat="Public Health">
                 <div class="row-main">
                   <span class="pub-title">The Sustainable Development Goals - A global, transdisciplinary vision for the future</span>
                   <span class="cert-sub">University of Copenhagen · 2020-06</span>
                 </div>
                 <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/TGTEE4U9FR9Y" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Emergency & Safety">
-                <div class="row-main">
-                  <span class="pub-title">Medical Emergencies: CPR, Toxicology, and Wilderness</span>
-                  <span class="cert-sub">University of Colorado System · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/CGKRRBEHCAM7" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Emergency & Safety">
-                <div class="row-main">
-                  <span class="pub-title">EMT Foundations</span>
-                  <span class="cert-sub">University of Colorado System · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/T78E3MEUCNJN" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
               <li class="row-item cert-extra" data-cat="Pediatrics & Dev">
                 <div class="row-main">
@@ -1333,20 +1498,6 @@
                 </div>
                 <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/LUPS36Q5AR2D" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
-              <li class="row-item cert-extra" data-cat="Pharmacology">
-                <div class="row-main">
-                  <span class="pub-title">Drug Discovery</span>
-                  <span class="cert-sub">University of California San Diego · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/PHNUJX99BUM8" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Anatomy & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Anatomy: Gastrointestinal, Reproductive and Endocrine Systems</span>
-                  <span class="cert-sub">University of Michigan · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/QD6KWGRPC465" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
               <li class="row-item cert-extra" data-cat="Public Health">
                 <div class="row-main">
                   <span class="pub-title">COVID-19 A clinical update</span>
@@ -1361,13 +1512,6 @@
                 </div>
                 <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/CDYARF524KB8" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
-              <li class="row-item cert-extra" data-cat="Oncology & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Introduction to the Biology of Cancer <span class="dist">With Honors</span></span>
-                  <span class="cert-sub">Johns Hopkins University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/FUBY5HEYJMLK" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
               <li class="row-item cert-extra" data-cat="Anatomy & Clinical">
                 <div class="row-main">
                   <span class="pub-title">Introduction to Hearing Loss</span>
@@ -1381,13 +1525,6 @@
                   <span class="cert-sub">Johns Hopkins University · 2020-06</span>
                 </div>
                 <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/65RYW3JUTB5Q" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Public Health">
-                <div class="row-main">
-                  <span class="pub-title">Essential Epidemiologic Tools for Public Health Practice</span>
-                  <span class="cert-sub">Johns Hopkins University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/YSEMMXUYGYYP" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
               <li class="row-item cert-extra" data-cat="Pediatrics & Dev">
                 <div class="row-main">
@@ -1430,20 +1567,6 @@
                   <span class="cert-sub">Johns Hopkins University · 2020-06</span>
                 </div>
                 <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/RGSXFMS8TMS7" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Oncology & Clinical">
-                <div class="row-main">
-                  <span class="pub-title">Cancer Prevention Web-Based Activity</span>
-                  <span class="cert-sub">University of Virginia · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/YPHNQBXDXUXJ" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
-              </li>
-              <li class="row-item cert-extra" data-cat="Mental & Preventive">
-                <div class="row-main">
-                  <span class="pub-title">Hacking Exercise For Health. The surprising new science of fitness.</span>
-                  <span class="cert-sub">McMaster University · 2020-06</span>
-                </div>
-                <div class="row-end"><a class="paper-link" href="https://coursera.org/verify/NS3M5E4S78UC" target="_blank" rel="noopener noreferrer">Verify ↗</a></div>
               </li>
               <li class="row-item cert-extra" data-cat="Mental & Preventive">
                 <div class="row-main">
@@ -1490,6 +1613,18 @@
             <figure id="photo-vasu">
               <img src="assets/vasu-keynote.webp" alt="Keynote talk on management of benign prostatic hyperplasia, Vasu Healthcare, July 2025" loading="lazy" decoding="async">
               <figcaption>Keynote talk on benign prostatic hyperplasia, Vasu Healthcare (Jul 2025)</figcaption>
+            </figure>
+            <figure id="photo-ot">
+              <img src="assets/ot-banner.webp" alt="Dr. Sailash’s surgical team at work in the operation theatre" loading="lazy" decoding="async">
+              <figcaption>Surgical team at work in the operation theatre</figcaption>
+            </figure>
+            <figure id="photo-ot-hubli">
+              <img src="assets/ot-hubballi.webp" alt="Performing a surgical procedure in the operation theatre, Hubballi (May 2025)" loading="lazy" decoding="async">
+              <figcaption>Surgical procedure in the operation theatre, Hubballi (May 2025)</figcaption>
+            </figure>
+            <figure id="photo-kadankoppa">
+              <img src="assets/camp-kadankoppa.webp" alt="Community health camp at Kandan Koppa Old Age Home, Karnataka" loading="lazy" decoding="async">
+              <figcaption>Health camp at Kandan Koppa Old Age Home, Karnataka</figcaption>
             </figure>
           </div>
         </section>
@@ -1540,7 +1675,6 @@
         <section id="contact">
           <h2>Contact</h2>
           <p class="intro">I believe in empowering patients through knowledge.</p>
-          <p class="consult-note">Available for clinical consultations, surgical referrals &amp; WhatsApp teleconsultation.</p>
           <div class="links">
             <a href="mailto:sailash1999@gmail.com">
               <div class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></div>
@@ -1550,7 +1684,7 @@
               <div class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4c0 2-2 3-4 3C9 20 4 15 3 7c0-2 1-4 3-4z"/></svg></div>
               <div class="contact-text"><span>Phone</span>+91 70102 86247</div>
             </a>
-            <a href="https://wa.me/919445635034?text=Hello%20Dr.%20Sailash%2C%20I%20would%20like%20to%20inquire%20about%20a%20consultation." target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/919445635034" target="_blank" rel="noopener noreferrer">
               <div class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8A9 9 0 1 1 7.8 20.35L3 21z"/><path d="M9.5 8.5c.3-.6.7-.6 1-.6h.7c.2 0 .5.1.6.4l.8 1.9c.1.2.1.5-.1.7l-.6.7c-.2.2-.2.4-.1.6.5.9 1.3 1.7 2.2 2.2.2.1.4.1.6-.1l.7-.6c.2-.2.5-.2.7-.1l1.9.8c.3.1.4.4.4.6v.7c0 .3 0 .7-.6 1-.6.3-1.9.5-3.7-.2-1.8-.7-3.6-2.5-4.3-4.3-.7-1.8-.5-3.1-.2-3.7z" fill="currentColor" stroke="none"/></svg></div>
               <div class="contact-text"><span>WhatsApp</span>+91 94456 35034</div>
             </a>
@@ -1559,7 +1693,7 @@
               <div class="contact-text"><span>YouTube</span>@Ayurvedha</div>
             </a>
             <a href="https://www.linkedin.com/in/dr-sailash-m" target="_blank" rel="noopener noreferrer">
-              <div class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.5 17.5H6V10h2.5v7.5zM7.25 8.8a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9zM18 17.5h-2.5v-3.9c0-.9 0-2.1-1.3-2.1s-1.5 1-1.5 2v4H10.2V10h2.4v1h.1c.3-.6 1.1-1.3 2.3-1.3 2.5 0 3 1.6 3 3.8v4z" fill="currentColor" stroke="none"/></svg></div>
+              <div class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.5M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg></div>
               <div class="contact-text"><span>LinkedIn</span>dr-sailash-m</div>
             </a>
           </div>
@@ -1591,6 +1725,7 @@
   </div>
 
   <div class="bar" aria-hidden="true"></div>
+  <div class="side-mark" aria-hidden="true">Resume</div>
   <a class="top" href="#" aria-label="Back to top">↑</a>
 
   <dialog id="lb" aria-label="Image preview">
@@ -1636,7 +1771,7 @@
         link.onclick = () => activateTab(link.dataset.jumpTab);
       });
 
-      // Certifications Show All Toggle
+      // Certifications & Camps Show All Toggles
       const certList = document.getElementById('cert-list');
       const toggleCertsBtn = document.getElementById('toggle-certs');
       if (certList && toggleCertsBtn) {
@@ -1645,12 +1780,33 @@
           toggleCertsBtn.textContent = expanded ? 'Show fewer certifications ▴' : 'Show all 40 certifications ▾';
         };
       }
+      const campList = document.getElementById('camp-list');
+      const toggleCampsBtn = document.getElementById('toggle-camps');
+      if (campList && toggleCampsBtn) {
+        toggleCampsBtn.onclick = () => {
+          const expanded = campList.classList.toggle('camps-expanded');
+          toggleCampsBtn.textContent = expanded ? 'Show fewer camps ▴' : 'Show all 6 camps ▾';
+        };
+      }
+
+      // Desktop sticky sidebar: hide specialist badge & degree while main headline is visible
+      const asideEl = document.querySelector('aside');
+      const heroH1 = document.querySelector('header h1');
+      if (asideEl && heroH1 && 'IntersectionObserver' in window) {
+        const roleObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            asideEl.classList.toggle('hide-role', entry.isIntersecting);
+          });
+        }, { threshold: 0.05 });
+        roleObserver.observe(heroH1);
+      }
 
       // Scroll progress, active nav link, and back-to-top visibility
       const progressBar = document.querySelector('.bar');
       const topBtn = document.querySelector('.top');
       const sections = [...document.querySelectorAll('main section')];
       const navLinks = [...document.querySelectorAll('nav a')];
+      const tlItems = [...document.querySelectorAll('#training .tl-item')];
 
       function updateScroll() {
         const doc = document.documentElement;
@@ -1662,6 +1818,9 @@
           if (sec.getBoundingClientRect().top < innerHeight * 0.4) activeId = sec.id;
         });
         navLinks.forEach(link => link.classList.toggle('on', link.hash === '#' + activeId));
+        tlItems.forEach(item => {
+          item.classList.toggle('filled', reducedMotion || item.getBoundingClientRect().top < innerHeight * 0.7);
+        });
       }
       addEventListener('scroll', updateScroll, { passive: true });
       updateScroll();
@@ -1686,10 +1845,16 @@
       if (lb) {
         const lbImg = lb.querySelector('img');
         const lbCap = lb.querySelector('p');
+        const prevBtn = document.getElementById('lb-prev');
+        const nextBtn = document.getElementById('lb-next');
         const galImgs = [...document.querySelectorAll('.gal img')];
         let currentIdx = 0;
+        let isCertMode = false;
 
         const showAt = idx => {
+          isCertMode = false;
+          prevBtn.style.display = '';
+          nextBtn.style.display = '';
           currentIdx = (idx + galImgs.length) % galImgs.length;
           const target = galImgs[currentIdx];
           lbImg.src = target.src;
@@ -1714,6 +1879,9 @@
 
         document.querySelectorAll('.cert-btn').forEach(btn => {
           btn.onclick = () => {
+            isCertMode = true;
+            prevBtn.style.display = 'none';
+            nextBtn.style.display = 'none';
             lbImg.src = btn.dataset.cert;
             lbImg.alt = btn.dataset.alt;
             lbCap.textContent = btn.dataset.alt;
@@ -1721,11 +1889,12 @@
           };
         });
 
-        document.getElementById('lb-prev').onclick = e => { e.stopPropagation(); showAt(currentIdx - 1); };
-        document.getElementById('lb-next').onclick = e => { e.stopPropagation(); showAt(currentIdx + 1); };
+        prevBtn.onclick = e => { e.stopPropagation(); showAt(currentIdx - 1); };
+        nextBtn.onclick = e => { e.stopPropagation(); showAt(currentIdx + 1); };
         document.getElementById('lb-close').onclick = () => lb.close();
         lb.onclick = e => { if (e.target === lb) lb.close(); };
         lb.addEventListener('keydown', e => {
+          if (isCertMode) return;
           if (e.key === 'ArrowLeft') { e.preventDefault(); showAt(currentIdx - 1); }
           if (e.key === 'ArrowRight') { e.preventDefault(); showAt(currentIdx + 1); }
         });
